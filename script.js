@@ -17,26 +17,28 @@ const pages = document.getElementById('pages')
 const readBook = document.getElementById('readBook')
 
 
-function Book(author, title, pages, readBook) {
-    this.author = author;
-    this.title = title;
-    this.pages = pages;
-    this.readBook = readBook;
-    this.bookID = crypto.randomUUID();
-}
+class Book {
+    constructor(author, title, pages, readBook) {
+        this.author = author;
+        this.title = title;
+        this.pages = pages;
+        this.readBook = readBook;
+        this.bookID = crypto.randomUUID();
+    }
 
-Book.prototype.toggleReadStatus = function () {
-    this.readBook = !this.readBook;
-}
+    toggleReadStatus() {
+        this.readBook != this.readBook;
+    }
 
-function addBookToLibrary(book) {
-    myLibrary.push(book)
-}
+    addBookToLibrary(book) {
+        myLibrary.push(book)
+    }
 
-function deleteBookFromLibrary(id) {
-    for (let i = 0; i < myLibrary.length; i++) {
-        if (myLibrary[i].bookID === id) {
-            myLibrary.splice(i, (i + 1))
+    deleteBookFromLibrary(id) {
+        for (let i = 0; i < myLibrary.length; i++) {
+            if (myLibrary[i].bookID === id) {
+                myLibrary.splice(i, (i + 1))
+            }
         }
     }
 }
@@ -118,15 +120,15 @@ form.addEventListener('submit', (e) => {
 
     // If the books are currently displayed then hide it. Then when it is displayed,
     // it will have the latest books
-    if(booksRead.classList.contains('hidden')) {
+    if (booksRead.classList.contains('hidden')) {
 
     } else {
         booksRead.classList.add('hidden')
     }
 
     const newBook = new Book(author.value, title.value, pages.value, readBook.checked)
-    addBookToLibrary(newBook);
-    
+    newBook.addBookToLibrary(newBook);
+
     dialogNewBook.close();
 })
 
